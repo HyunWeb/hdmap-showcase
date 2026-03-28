@@ -1,65 +1,87 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <div className="min-h-screen bg-zinc-950 text-white flex flex-col">
+      {/* Header */}
+      <header className="px-6 py-5 border-b border-zinc-800">
+        <p className="text-xs tracking-widest uppercase text-zinc-500 font-mono">
+          Project Demo
+        </p>
+        <h1 className="text-xl font-semibold text-white mt-1">
+          자율 농작업 3D 경로 생성 지원 서비스
+        </h1>
+      </header>
+
+      {/* Video Section */}
+      <main className="flex-1 flex flex-col items-center justify-center px-4 py-10 sm:px-8">
+        <div className="w-full max-w-5xl">
+          <div className="relative w-full aspect-video rounded-xl overflow-hidden shadow-2xl ring-1 ring-white/10">
+            <iframe
+              src="https://www.youtube.com/embed/z4gemGTbQu0?rel=0&modestbranding=1"
+              title="HD Map 시연 영상"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="absolute inset-0 w-full h-full"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
+          {/* Description */}
+          <div className="mt-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+            <div className="space-y-2">
+              <h2 className="text-lg font-medium text-white">
+                HD Map 프로젝트 시연
+              </h2>
+              <p className="text-sm text-zinc-400 leading-relaxed max-w-xl">
+                본 서비스는 정부과제 기반으로 개발되어 접근 권한이 제한된
+                환경에서 운영되고 있습니다.
+                <br />
+                실제 서비스 대신 아래 시연 영상을 통해 주요 기능과 사용자
+                흐름을 확인하실 수 있습니다.
+              </p>
+              <p className="text-sm text-zinc-500">
+                원본 서비스:{" "}
+                <a
+                  href="https://mapviewer.agriai.kr/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-zinc-300 hover:text-white underline underline-offset-2 transition-colors"
+                >
+                  mapviewer.agriai.kr
+                </a>
+              </p>
+            </div>
+            <a
+              href="https://youtu.be/z4gemGTbQu0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 transition-colors px-4 py-2 text-sm text-zinc-300 font-medium"
+            >
+              YouTube에서 보기
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+            </a>
+          </div>
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="px-6 py-4 border-t border-zinc-800 text-center">
+        <p className="text-xs text-zinc-600">
+          이 페이지는 포트폴리오 목적으로 제작되었습니다.
+        </p>
+      </footer>
     </div>
   );
 }
